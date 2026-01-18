@@ -1,0 +1,18 @@
+[package]
+name = "interfaces"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Interfaces layer: HTTP handlers, DTOs, routes, and middleware"
+
+[dependencies]
+actix-web.workspace = true
+application.workspace = true
+async-trait.workspace = true
+domain.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true

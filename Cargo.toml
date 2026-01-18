@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/domain",
+    "crates/application",
+    "crates/infrastructure",
+    "crates/interfaces",
+    "crates/bootstrap",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.92.0"
+license = "Apache-2.0"
+version = "0.1.0"
+authors = ["hungdv98 packetloss0709@gmail.com"]
+repository = "https://github.com/hungdv98/clean_architecture_todolist"
+
+[workspace.dependencies]
+# Internal crates
+domain = { path = "crates/domain" }
+application = { path = "crates/application" }
+infrastructure = { path = "crates/infrastructure" }
+interfaces = { path = "crates/interfaces" }
+
+# Async runtime & utilities
+tokio = { version = "1.49", features = ["macros", "rt-multi-thread"] }
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Time & UUID
+time = { version = "0.3", features = ["macros", "serde"] }
+uuid = { version = "1.19", features = ["v4", "serde"] }
+
+# Error handling
+thiserror = "2.0"
+
+# Web framework
+actix-web = "4.12"
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "uuid", "time", "macros"] }
+
+# Security
+argon2 = "0.5"
+password-hash = "0.5"
+rand_core = "0.9"
+jsonwebtoken = { version = "10.2", features = ["rust_crypto"] }
+sha2 = "0.10"
+hex = "0.4"
+
+# API documentation
+utoipa = { version = "5", features = ["actix_extras", "uuid"] }
+utoipa-swagger-ui = { version = "9", features = ["actix-web"] }
+
+# Utilities
+futures-util = "0.3"
+dotenvy = "0.15"
+env_logger = "0.11"
+log = "0.4"

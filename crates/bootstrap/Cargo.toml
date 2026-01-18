@@ -1,0 +1,22 @@
+[package]
+name = "bootstrap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Bootstrap layer: application composition root and entry point"
+
+[[bin]]
+name = "todoapp"
+path = "src/main.rs"
+
+[dependencies]
+domain.workspace = true
+application.workspace = true
+infrastructure = { path = "../infrastructure" }
+interfaces = { path = "../interfaces" }
+actix-web.workspace = true
+tokio.workspace = true
+dotenvy.workspace = true
+env_logger.workspace = true
+log.workspace = true
+time.workspace = true

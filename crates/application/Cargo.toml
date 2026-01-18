@@ -1,0 +1,13 @@
+[package]
+name = "application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Application layer: use cases, ports (interfaces), and business logic orchestration"
+
+[dependencies]
+async-trait.workspace = true
+domain.workspace = true
+thiserror.workspace = true
+time.workspace = true
+uuid.workspace = true
